@@ -1,4 +1,4 @@
-# Faithful Web-Scale Instance Retrieval Evaluation without Web-Scale Indexing
+# Web Scale on a Budget: Tail-Aware Retrieval Evaluation
 
 Code and per-query hardness for the AAAI-27 paper. A uniform 5% sample of the distractor pool,
 a per-positive hardness estimate with a generalized-Pareto tail, and the closed-form map of Eq. 3
@@ -121,8 +121,8 @@ RESULTS=data/results python scripts/run_exact_ap.py
 ## Citation
 
 ```
-@inproceedings{meivar2027faithful,
-  title     = {Faithful Web-Scale Instance Retrieval Evaluation without Web-Scale Indexing},
+@inproceedings{meivar2027webscale,
+  title     = {Web Scale on a Budget: Tail-Aware Retrieval Evaluation},
   author    = {Meivar, Boaz and Avidan, Shai},
   booktitle = {AAAI},
   year      = {2027}

@@ -1,4 +1,4 @@
-"""Table 2 and the per-query hardness release. One full pass over the ILIAS 100M pool for one
+"""Table 1 and the per-query hardness release. One full pass over the ILIAS 100M pool for one
 backbone: true mAP@1000, per-query AP, per-positive realized hardness; then the tail-aware
 estimate from the first 5% of the stream (int(0.05 M) rows) with its query-bootstrap interval.
 

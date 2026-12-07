@@ -1,4 +1,4 @@
-"""Table 5: INSTRE queries against the ILIAS 100M pool, one backbone. True mAP@1000 from a full
+"""Table 4: INSTRE queries against the ILIAS 100M pool, one backbone. True mAP@1000 from a full
 pass (cached after the first run), tail-aware and count estimates from the first 5M rows.
 
   python scripts/run_instre.py --backbone dinov3_vitl16

@@ -1,10 +1,10 @@
-"""Tables 10 and 11: a uniform 5% sample from a near-duplicate-clustered gallery.
+"""Tables 9 and 10: a uniform 5% sample from a near-duplicate-clustered gallery.
 
 The gallery G' is the real 100M pool with seed rows replicated c times (c in {2, 5, 10}). Seeds
 are either a random half of the rows (R) or the hardest 1% (H: rows whose maximum cosine to any
 query exceeds tau, the 99th percentile of that maximum on shard 0). Copy j of a seed row gets the
 score s + N(0, sigma^2) per query, clamped at 1; the same jittered value enters the exact truth and
-the sample. sigma = 0 gives exact copies (Table 11). The truth is the exact mAP@1000 on G' from
+the sample. sigma = 0 gives exact copies (Table 10). The truth is the exact mAP@1000 on G' from
 weighted counts above each positive; the sample is a genuine uniform 5% of G' (each copy enters
 independently by a deterministic hash), in three disjoint bins. The estimate extrapolates to
 M' = M + (c - 1) * n_seed.

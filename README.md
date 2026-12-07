@@ -14,7 +14,7 @@ figures/         figure scripts
 data/results/    outputs of the experiments as run for the paper (see "Released results")
 ```
 
-The estimator (Table 1 and Algorithm 1 of the paper) is `webscale_eval/estimator.py`:
+The estimator (Algorithm 1 of the paper) is `webscale_eval/estimator.py`:
 `per_pos_hardness` gives the sampled hardness of every positive, `ap_law` turns it into AP at any
 gallery size. Constants: top-T = 4000 retained sampled scores per query, threshold at their 95th
 percentile, GPD shape in [-0.5, 0], count when at least 5 sampled distractors outrank a positive or
@@ -48,24 +48,24 @@ per backbone from local SSD; a 5M sample takes about one minute.
 
 | Paper | Command | Output |
 |---|---|---|
-| Table 2, per-query hardness | `scripts/run_ilias_full.py --backbone <key>` (5 backbones) | `results/ilias_full/<key>.npz` |
-| Table 3 | official leaderboard values; estimates as Table 2 | |
-| Table 4, Table 6 (GLDv2), Fig. 4 | `scripts/run_gldv2.py` then `figures/make_gldv2.py` | `results/gldv2/`, `gldv2.png` |
-| Table 5 | `scripts/run_instre.py --backbone <key>` (5 backbones) | `results/instre/<key>.npz` |
+| Table 1, per-query hardness | `scripts/run_ilias_full.py --backbone <key>` (5 backbones) | `results/ilias_full/<key>.npz` |
+| Table 2 | official leaderboard values; estimates as Table 1 | |
+| Table 3, Table 5 (GLDv2), Fig. 4 | `scripts/run_gldv2.py` then `figures/make_gldv2.py` | `results/gldv2/`, `gldv2.png` |
+| Table 4 | `scripts/run_instre.py --backbone <key>` (5 backbones) | `results/instre/<key>.npz` |
 | Fig. 1 | `scripts/run_sample_size_draws.py` then `figures/make_teaser.py` | `teaser.png` |
 | Fig. 2 | `scripts/run_map_law.py --dataset ilias`, `scripts/run_hardness_100m.py --backbone dinov3_vitl16`, `figures/make_law.py` | `law.png` |
 | Fig. 3 | `scripts/run_map_law.py --dataset instre` then `figures/make_fig_cross.py` | `fig_cross.png` |
 | Fig. 5, App. B (i) | `scripts/run_sensitivity.py` | `sensitivity.png` |
 | Fig. 6, cost numbers | `figures/make_co2.py` | `co2.png` |
 | App. B threshold table | `scripts/run_threshold_sweep.py` | |
-| App. B regime statistics, Table 12 (App. E) | `scripts/run_examples.py` | `results/examples_dinov3.npz` |
+| App. B regime statistics, Table 11 (App. E) | `scripts/run_examples.py` | `results/examples_dinov3.npz` |
 | App. C, plug-in vs E[AP] | `scripts/run_exact_ap.py` | |
-| Table 7 | `scripts/run_nested_ci.py` | `results/nested_ci.npz` |
-| Table 8 | `scripts/run_equal_cost.py` | |
+| Table 6 | `scripts/run_nested_ci.py` | `results/nested_ci.npz` |
+| Table 7 | `scripts/run_equal_cost.py` | |
 | App. C, twenty disjoint samples | `scripts/run_repeated_samples.py` | `results/repeated_samples.json` |
-| Table 9 | `scripts/run_dup_stats.py --backbone <key>` | `results/dup/<key>_neardup.json` |
-| Tables 10, 11 | `scripts/run_clustered_gallery.py --backbone <key> --sigma <sigma>` (sigma from Table 9; 0 for exact copies) then `scripts/summarize_dup.py` | `results/dup/` |
-| Table 13 | `scripts/run_worst_queries.py` | |
+| Table 8 | `scripts/run_dup_stats.py --backbone <key>` | `results/dup/<key>_neardup.json` |
+| Tables 9, 10 | `scripts/run_clustered_gallery.py --backbone <key> --sigma <sigma>` (sigma from Table 8; 0 for exact copies) then `scripts/summarize_dup.py` | `results/dup/` |
+| Table 12 | `scripts/run_worst_queries.py` | |
 | App. C, hard-mined pool | `scripts/run_hardmined.py --backbone <key> --mini-ids <file>` | `results/hardmined/<key>.json` |
 | App. C, twenty-bin coverage | `scripts/run_coverage.py --backbone <key>` | `results/coverage/<key>.json` |
 | App. C, Weibull ablation | `scripts/run_weibull_ablation.py --backbone <key>` | `results/weibull/<key>.json` |
@@ -77,13 +77,13 @@ released outputs instead, copy them into the results folder (`cp -r data/results
 point `RESULTS` at `data/results`, since the experiment scripts overwrite what they regenerate.
 
 Notes on provenance:
-- The paper's fixed sample is the start of the shard stream. Table 2 and the threshold sweep use the
-  first 5% of the pool, int(0.05 M) = 4,957,215 rows; Tables 7, 8 and 12 and the App. B regime
+- The paper's fixed sample is the start of the shard stream. Table 1 and the threshold sweep use the
+  first 5% of the pool, int(0.05 M) = 4,957,215 rows; Tables 6, 7 and 11 and the App. B regime
   statistics use the first 5,000,000 rows. The two agree to three decimals.
 - Fig. 1 marks the estimate as the mean of three random 5M draws (`run_sample_size_draws.py`), as in
-  the published figure; the fixed-sample values of Table 2 differ from them by at most 0.005.
-- Fig. 4 and Table 4 use one 5% draw (seed 0). The published Fig. 4 used a second seed-0 draw
-  (count 0.359, EVT 0.316 against 0.353 and 0.314 here); Table 4 is unchanged.
+  the published figure; the fixed-sample values of Table 1 differ from them by at most 0.005.
+- Fig. 4 and Table 3 use one 5% draw (seed 0). The published Fig. 4 used a second seed-0 draw
+  (count 0.359, EVT 0.316 against 0.353 and 0.314 here); Table 3 is unchanged.
 - GLDv2 (k = 100, pool of 759k) retains 2000 sampled scores per query; everything else retains 4000.
 - `run_exact_ap.py` evaluates E[AP] under a Poisson(N x) count in closed form. The paper's Monte
   Carlo version gives the same 0.004-0.006 range.
@@ -109,7 +109,7 @@ the analysis scripts run without the features:
   sample (`evt_apq`); plus the dataset values, intervals and `M`. This is the per-query hardness
   release: with Eq. 3 it gives each backbone's mAP at any gallery size.
 - `map_law/`, `hardness/`, `gldv2/`, `sample_size_draws/`, `sensitivity_dinov3.npz`,
-  `examples_dinov3.npz`, `instre/`, `dup/`: inputs of the figures and of Tables 9-13.
+  `examples_dinov3.npz`, `instre/`, `dup/`: inputs of the figures and of Tables 8-12.
 - `hardmined/`, `coverage/`, `weibull/`, `giant/`: the App. C and App. D runs that
   `summarize_appendix_c.py` reports.
 

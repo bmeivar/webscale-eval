@@ -1,4 +1,4 @@
-"""Table 9: near-duplicate statistics of the real pool and the score spread of near-duplicate
+"""Table 8: near-duplicate statistics of the real pool and the score spread of near-duplicate
 pairs. Shard 0 (1M uniform rows): all-pairs cosine, partner rates at several thresholds, cluster
 sizes by union-find at 0.95, and the spread sigma of (s_i - s_j)/sqrt(2) over near-duplicate pairs
 and all queries, overall and for pairs in a ranking's top 1%.

@@ -1,4 +1,4 @@
-"""Table 12 (App. E) and the App. B regime statistics, DINOv3 on the paper's 5% sample (first 5M rows).
+"""Table 11 (App. E) and the App. B regime statistics, DINOv3 on the paper's 5% sample (first 5M rows).
 Per positive: sampled exceedances c, count hardness, recipe hardness, and the rank-first-only
 variant (tail only when c = 0). Needs RESULTS/ilias_full/dinov3_vitl16.npz.
 

@@ -1,4 +1,4 @@
-"""Table 7: nested bootstrap folding distractor-sample and tail-fit noise into the query interval.
+"""Table 6: nested bootstrap folding distractor-sample and tail-fit noise into the query interval.
 Per backbone, K=8 disjoint 5M blocks of the stream are each refit; every bootstrap iteration picks
 a block at random and resamples the queries. Needs RESULTS/ilias_full/<backbone>.npz.
 

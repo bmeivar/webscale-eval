@@ -1,4 +1,4 @@
-"""Table 13: per-query error of the fixed 5% estimate by regime. Queries are binned by
+"""Table 12: per-query error of the fixed 5% estimate by regime. Queries are binned by
 n_exp = x_best * S, the expected number of sampled distractors above the best positive (S = 5M).
 Needs RESULTS/ilias_full/<backbone>.npz.
 

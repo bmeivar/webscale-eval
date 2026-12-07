@@ -1,4 +1,4 @@
-"""Tables 9, 10 and 11 from the outputs of run_dup_stats.py and run_clustered_gallery.py.
+"""Tables 8, 9 and 10 from the outputs of run_dup_stats.py and run_clustered_gallery.py.
 Exact copies are the sigma = 0 runs; the near-duplicate runs use the measured sigma of each
 backbone (the "hard top 1%" spread reported by run_dup_stats.py).
 

@@ -1,4 +1,4 @@
-"""GLDv2 index pool (Table 4, Table 6, Fig. 4). Per backbone: true mAP@100 at the full pool, the
+"""GLDv2 index pool (Table 3, Table 5, Fig. 4). Per backbone: true mAP@100 at the full pool, the
 per-query law and homogeneous curves, and every estimator from one uniform 5% sample (seed 0).
 The retained top-T is 2000 on this pool (k=100).
 

@@ -1,5 +1,5 @@
-"""Table 8: at the same 5M indexing cost, evaluate on the subset (the AP law at N = 5M with the
-realized hardness) vs predict the 100M value from it (the tail-aware estimate of Table 2).
+"""Table 7: at the same 5M indexing cost, evaluate on the subset (the AP law at N = 5M with the
+realized hardness) vs predict the 100M value from it (the tail-aware estimate of Table 1).
 Needs RESULTS/ilias_full/<backbone>.npz.
 
   python scripts/run_equal_cost.py

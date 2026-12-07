@@ -52,8 +52,8 @@ per backbone from local SSD; a 5M sample takes about one minute.
 | Table 2 | official leaderboard values; estimates as Table 1 | |
 | Table 3, Table 5 (GLDv2), Fig. 4 | `scripts/run_gldv2.py` then `figures/make_gldv2.py` | `results/gldv2/`, `gldv2.png` |
 | Table 4 | `scripts/run_instre.py --backbone <key>` (5 backbones) | `results/instre/<key>.npz` |
-| Fig. 1 | `scripts/run_sample_size_draws.py` then `figures/make_teaser.py` | `teaser.png` |
-| Fig. 2 | `scripts/run_map_law.py --dataset ilias`, `scripts/run_hardness_100m.py --backbone dinov3_vitl16`, `figures/make_law.py` | `law.png` |
+| Fig. 1 | `figures/make_teaser_2d.py` (illustration, no measured data) | `teaser_2d.pdf` |
+| Fig. 2 | `scripts/run_map_law.py --dataset ilias`, `scripts/run_hardness_100m.py --backbone dinov3_vitl16`, `scripts/run_ilias_full.py --backbone dinov3_vitl16`, `figures/make_law.py` | `law.png` |
 | Fig. 3 | `scripts/run_map_law.py --dataset instre` then `figures/make_fig_cross.py` | `fig_cross.png` |
 | Fig. 5, App. B (i) | `scripts/run_sensitivity.py` | `sensitivity.png` |
 | Fig. 6, cost numbers | `figures/make_co2.py` | `co2.png` |
@@ -80,7 +80,7 @@ Notes on provenance:
 - The paper's fixed sample is the start of the shard stream. Table 1 and the threshold sweep use the
   first 5% of the pool, int(0.05 M) = 4,957,215 rows; Tables 6, 7 and 11 and the App. B regime
   statistics use the first 5,000,000 rows. The two agree to three decimals.
-- Fig. 1 marks the estimate as the mean of three random 5M draws (`run_sample_size_draws.py`), as in
+- The five-backbone curves figure (`figures/make_teaser.py`, the former Fig. 1, not in the camera-ready) marks the estimate as the mean of three random 5M draws (`run_sample_size_draws.py`), as in
   the published figure; the fixed-sample values of Table 1 differ from them by at most 0.005.
 - Fig. 4 and Table 3 use one 5% draw (seed 0). The published Fig. 4 used a second seed-0 draw
   (count 0.359, EVT 0.316 against 0.353 and 0.314 here); Table 3 is unchanged.

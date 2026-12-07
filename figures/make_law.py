@@ -1,5 +1,5 @@
 """Fig. 2: the per-query law vs the homogeneous model (left) and the per-query hardness
-histogram at 100M (right), DINOv3 on ILIAS.
+histogram at 100M with its power-law fit (right), DINOv3 on ILIAS.
 Needs RESULTS/map_law/ilias_dinov3.npz and RESULTS/hardness/ilias_dinov3_vitl16.npz.
 """
 import sys
@@ -28,10 +28,21 @@ if __name__ == "__main__":
     ax[0].set_title("Law vs. measured (DINOv3-L, ILIAS)")
     ax[0].legend(fontsize=9)
     ax[0].grid(alpha=.25, which="both")
-    ax[1].hist(np.log10(xq[xq > 0]), bins=35, color="#5b8db8")
+    xqp = xq[xq > 0]
+    immune = (xq == 0).mean()
+    counts, edges, _ = ax[1].hist(np.log10(xqp), bins=35, color="#5b8db8", label="per-query hardness")
+    xmin = 1e-7
+    xf = xqp[xqp >= xmin]
+    alpha = 1 + len(xf) / np.sum(np.log(xf / xmin))
+    lo, hi = 10 ** edges[:-1], 10 ** edges[1:]
+    expected = np.where(lo >= xmin, len(xf) * ((lo / xmin) ** (1 - alpha) - (hi / xmin) ** (1 - alpha)), np.nan)
+    ax[1].plot((edges[:-1] + edges[1:]) / 2, expected, "--", color="#c0392b", lw=2.2,
+               label=rf"power law $x^{{-\alpha}}$, $\alpha\approx{alpha:.1f}$")
     ax[1].set_xlabel(r"$\log_{10} x_q$ (per-query hardness)")
     ax[1].set_ylabel("# queries")
-    ax[1].set_title(f"Hardness $\\approx$ log-uniform (immune={(xq == 0).mean():.2f})")
+    ax[1].set_title(f"Per-query hardness: {1 - immune:.0%} resolved (immune = {immune:.2f})")
+    ax[1].legend(fontsize=10)
+    print(f"power-law exponent alpha={alpha:.3f} (MLE, x >= {xmin:g}), immune={immune:.3f}")
     ax[1].grid(alpha=.25)
     plt.tight_layout()
     FIGS.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,20 @@
+{
+ "backbone": "dinov2_vitl14",
+ "true_map": 0.1541,
+ "uniform": {
+  "tag": "UNIFORM ~5M (control)",
+  "Sx": 5000000,
+  "true": 0.1541,
+  "naive": 0.22559419666099853,
+  "count": 0.18854157284762188,
+  "EVT": 0.15272392981112637
+ },
+ "hardmined": {
+  "tag": "HARD-MINED mini-ILIAS 5M",
+  "Sx": 5000000,
+  "true": 0.1541,
+  "naive": 0.18661956342515543,
+  "count": 0.15888025663222452,
+  "EVT": 0.12728116111580265
+ }
+}

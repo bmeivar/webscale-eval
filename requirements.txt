@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.13
+torch>=2.3
+h5py>=3.10
+matplotlib>=3.8
+Pillow>=10.0
+tqdm>=4.66
+timm>=1.0
+transformers>=4.50
+torchvision>=0.18

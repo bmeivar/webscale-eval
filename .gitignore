@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/results/
+/cache/
+/figures/out/
+/data/ilias_features/
+/data/instre/
+/data/gldv2/

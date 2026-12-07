@@ -1,0 +1,20 @@
+{
+ "backbone": "siglip_384",
+ "true_map": 0.1996,
+ "uniform": {
+  "tag": "UNIFORM ~5M (control)",
+  "Sx": 5000000,
+  "true": 0.1996,
+  "naive": 0.32669601553350597,
+  "count": 0.2631199950421365,
+  "EVT": 0.20703762372184153
+ },
+ "hardmined": {
+  "tag": "HARD-MINED mini-ILIAS 5M",
+  "Sx": 5000000,
+  "true": 0.1996,
+  "naive": 0.246879117747643,
+  "count": 0.19983579572418567,
+  "EVT": 0.15737829338405834
+ }
+}

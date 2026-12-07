@@ -1,0 +1,19 @@
+{
+ "backbone": "siglip_384",
+ "N": 1000000,
+ "giant_members": 18575,
+ "giant_frac": 0.018575,
+ "members_cos_to_centroid": {
+  "min": 0.8665215373039246,
+  "median": 0.952023983001709,
+  "mean": 0.9489779472351074
+ },
+ "outside_giant_rows_with_near_exact_partner_frac": 0.002910054288804531,
+ "example_members": [
+  "yfcc100m-000000.tar/001914189bd21e72d183e39f92d454",
+  "yfcc100m-000000.tar/00201c3c691085c11ed564ba3967f3",
+  "yfcc100m-000001.tar/04d76b45c0c2e1dddb597c37c6e66",
+  "yfcc100m-000001.tar/04d8065aa1846df4d195d6c13e22032",
+  "yfcc100m-000002.tar/08b81a9d46de43c6bf9577b16ae17"
+ ]
+}

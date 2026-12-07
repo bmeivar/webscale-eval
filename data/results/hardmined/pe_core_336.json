@@ -1,0 +1,20 @@
+{
+ "backbone": "pe_core_336",
+ "true_map": 0.2234,
+ "uniform": {
+  "tag": "UNIFORM ~5M (control)",
+  "Sx": 5000000,
+  "true": 0.2234,
+  "naive": 0.36150770769374835,
+  "count": 0.2883877098760841,
+  "EVT": 0.22363624391342946
+ },
+ "hardmined": {
+  "tag": "HARD-MINED mini-ILIAS 5M",
+  "Sx": 5000000,
+  "true": 0.2234,
+  "naive": 0.27599765953450833,
+  "count": 0.22867604626534982,
+  "EVT": 0.17559101035581082
+ }
+}

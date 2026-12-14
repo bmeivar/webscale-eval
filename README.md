@@ -41,8 +41,8 @@ Data:
 - GLDv2: the index and test images plus the two metadata files, then
   `python scripts/encode_gldv2.py --backbone <key> --split index|query`.
 
-A GPU with 24 GB is enough for every script. A full pass over the 100M pool takes about 40 minutes
-per backbone from local SSD; a 5M sample takes about one minute.
+A GPU with 24 GB is enough for every script. A full pass over the 100M pool took 17-33 minutes
+per backbone from local SSD on one RTX A5000 (I/O-bound); a 5M sample takes about one minute.
 
 ## Reproducing the paper
 

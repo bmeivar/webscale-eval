@@ -4,7 +4,7 @@ above the target and outranks it. ALL distractors are blue (the full gallery). T
 x_q = (# inside)/(# all) is the Binomial success probability. We cannot afford to compute it on all blue
 points (that is the 100M gallery); instead we take a small random SAMPLE (green, inside and outside) and
 estimate x_q from the green points -- the sample's inside-fraction approximates the population's.
-Illustrative 2-D points (no measured data).
+Illustrative 2-D points (no measured data). Output is PDF/A-safe (TrueType fonts, no transparency).
 
   python figures/make_teaser_2d.py
 """
@@ -19,11 +19,20 @@ from matplotlib.lines import Line2D
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from webscale_eval.config import FIGS
+
+
+def blend(c, a, bg="#FBFBFA"):
+    """Pre-blend colour c at alpha a over bg: same look as alpha, but no transparency in the PDF (PDF/A-safe)."""
+    c = [int(c[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(bg[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(a * x + (1 - a) * y) for x, y in zip(c, b))
+
+
 OUTS = [FIGS]
 QCOL, TCOL, BG = "#33415C", "#E8A33D", "#FBFBFA"
 POP, SAMP = "#6FA8DC", "#2F9E44"          # distractor (population) blue, sampled green
 plt.rcParams.update({"figure.facecolor": BG, "axes.facecolor": BG, "font.size": 13,
-                     "axes.edgecolor": "#8A8A8A", "mathtext.fontset": "cm"})
+                     "axes.edgecolor": "#8A8A8A", "mathtext.fontset": "cm",
+                     "pdf.fonttype": 42, "ps.fonttype": 42})   # TrueType, not Type 3 (PDF/A)
 
 QUERY = np.array([0.0, 0.0])
 RT = 1.0
@@ -66,13 +75,15 @@ nin = int(inside.sum())
 print(f"N={N} nin={nin} x_true={x_true:.3f} | sample gtot={gtot} gin={gin} xhat={xhat:.3f}")
 
 fig, ax = plt.subplots(figsize=(7.2, 7.2))
-ax.add_patch(Circle(QUERY, RT, fill=True, fc="#fdebd0", ec="none", alpha=0.35, zorder=0))
+fig.patch.set_edgecolor(BG); fig.patch.set_linewidth(0.5)   # opaque edges: no stroke-alpha-0 state (PDF/A)
+ax.patch.set_edgecolor(BG); ax.patch.set_linewidth(0.5)
+ax.add_patch(Circle(QUERY, RT, fill=True, fc=blend("#fdebd0", 0.35), ec=blend("#fdebd0", 0.35), lw=0, zorder=0))
 ax.add_patch(Circle(QUERY, RT, fill=False, ec="#B0752A", ls="--", lw=1.8, zorder=4))
 # unsampled distractors (population) -- blue, both inside and outside
 un = ~samp
-ax.scatter(pts[un, 0], pts[un, 1], s=36, color=POP, alpha=0.80, linewidths=0, zorder=2)
+ax.scatter(pts[un, 0], pts[un, 1], s=36, color=blend(POP, 0.80), linewidths=0, zorder=2)
 # sampled distractors -- green, both inside and outside
-ax.scatter(pts[samp, 0], pts[samp, 1], s=54, color=SAMP, alpha=0.95,
+ax.scatter(pts[samp, 0], pts[samp, 1], s=54, color=blend(SAMP, 0.95),
            edgecolor="white", linewidths=0.6, zorder=3)
 ax.plot([QUERY[0], TARGET[0]], [QUERY[1], TARGET[1]], color="#B0752A", lw=1.2, ls=":", zorder=4)
 ax.scatter(*QUERY, s=360, marker="*", color=QCOL, edgecolor="white", linewidth=1.4, zorder=6)
@@ -83,15 +94,15 @@ ax.annotate("target\n(answer)", TARGET, (TARGET[0] + 0.26, TARGET[1] + 0.24), co
             fontweight="bold", ha="left", fontsize=12.5)
 
 # legend
-leg = [Line2D([0], [0], marker='*', color='none', markerfacecolor=QCOL, markeredgecolor='white',
+leg = [Line2D([0], [0], marker='*', linestyle='None', color='k', markerfacecolor=QCOL, markeredgecolor='white',
               markersize=16, label='query'),
-       Line2D([0], [0], marker='D', color='none', markerfacecolor=TCOL, markeredgecolor='black',
+       Line2D([0], [0], marker='D', linestyle='None', color='k', markerfacecolor=TCOL, markeredgecolor='black',
               markersize=11, label='target (answer)'),
-       Line2D([0], [0], marker='o', color='none', markerfacecolor=POP, markersize=11,
+       Line2D([0], [0], marker='o', linestyle='None', color='k', markerfacecolor=POP, markeredgecolor=POP, markersize=11,
               label='distractor  (full gallery)'),
-       Line2D([0], [0], marker='o', color='none', markerfacecolor=SAMP, markeredgecolor='white',
+       Line2D([0], [0], marker='o', linestyle='None', color='k', markerfacecolor=SAMP, markeredgecolor='white',
               markersize=12, label='sampled distractor')]
-ax.legend(handles=leg, loc='upper right', fontsize=11, framealpha=0.95, borderpad=0.6,
+ax.legend(handles=leg, loc='upper right', fontsize=11, framealpha=1.0, borderpad=0.6,
           handletextpad=0.4, labelspacing=0.5)
 
 # the message: true hardness vs its sample estimate
@@ -103,7 +114,7 @@ msg = (r"$\mathbf{hardness}\ x_q=\dfrac{\#\,inside}{\#\,all}$" + "\n"
        + rf"(unaffordable at 100M)" + "\n"
        + rf"sample: $\dfrac{{{gin}}}{{{gtot}}}={xhat:.3f}\ \approx\ x_q$")
 ax.text(-LIM + 0.12, -LIM + 0.12, msg, fontsize=12.5, color="#222", va="bottom", ha="left",
-        bbox=dict(boxstyle="round,pad=0.4", fc="white", ec="#2F9E44", lw=1.4, alpha=0.95))
+        bbox=dict(boxstyle="round,pad=0.4", fc="white", ec="#2F9E44", lw=1.4))
 ax.set_xlim(-LIM, LIM); ax.set_ylim(-LIM, LIM); ax.set_aspect("equal")
 ax.set_xticks([]); ax.set_yticks([])
 plt.tight_layout()
